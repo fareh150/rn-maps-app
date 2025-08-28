@@ -1,12 +1,20 @@
 import React from 'react'
 import { StyleSheet, View } from 'react-native'
+import MapView from 'react-native-maps'
+
 
 const MapScreen = () => {
   return (
     <View style={styles.container}>
-      <View style={styles.map}>
-        
-      </View>
+      <MapView
+      style={styles.map}
+      initialRegion={{
+        latitude: 40.4168,
+        longitude: -3.7038,
+        latitudeDelta: 0.0922,
+        longitudeDelta: 0.0421,
+      }}
+      />
     </View>
   )
 }
