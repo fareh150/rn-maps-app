@@ -26,7 +26,9 @@ const PermissionsCheckerProvider = ({ children }: PropsWithChildren) => {
 
     useEffect(() => {
       const subscription = AppState.addEventListener('change', (nextAppState) => {
-        console.log({nextAppState});
+        if ( nextAppState === 'active') {
+          checkLocationPermission()
+        }
       })
     
       return () => {
