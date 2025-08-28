@@ -18,12 +18,21 @@ export const requestLocationPermission = async (): Promise<PermissionStatus> =>
 // verificar permisos de localizacion
 export const checkLocationPermission = async () =>
 {
-
+    const { status } = await Location.getForegroundPermissionsAsync();
+    switch (status)
+    {
+        case 'granted':
+            return PermissionStatus.GRANTED;
+        case 'denied':
+            return PermissionStatus.DENIED;
+        default:
+            return PermissionStatus.UNDETERMINED;
+    }
 }
 
 // abrir ajustes de la app para poner permisos manualmente
 export const manualPermissionRequest = async () =>
 {
-
+    //TODO: lanzar ajustes de app
 }
 
