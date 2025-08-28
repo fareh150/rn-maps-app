@@ -1,7 +1,8 @@
+import ThemedPressable from '@/presentation/components/shared/ThemedPresable'
 import { ThemedText } from '@/presentation/components/shared/ThemedText'
 import { usePermissionsStore } from '@/presentation/store/usePermissions'
 import React from 'react'
-import { Pressable, View } from 'react-native'
+import { View } from 'react-native'
 
 const PermissionsScreen = () => {
 
@@ -13,9 +14,9 @@ const PermissionsScreen = () => {
       justifyContent: 'center',
       alignItems: 'center',
     }}>
-      <Pressable onPress={requestLocationPermission}>
-        <ThemedText type='link' style={{ marginBottom: 20 }}>Solicitar permiso de ubicación</ThemedText>
-      </Pressable>
+      <ThemedPressable onPress={requestLocationPermission}>
+        Solicitar permiso de ubicación
+      </ThemedPressable>
 
 
       <ThemedText>Estado actual: {locationStatus}</ThemedText>
