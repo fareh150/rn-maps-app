@@ -19,6 +19,14 @@ const MapScreen = () => {
       >
         <Marker
           coordinate={{
+            latitude: 40.377232,
+            longitude: -3.776838,
+          }}
+          title="Metro de Aluche"
+          description="Estación de metro Aluche"
+        />
+        <Marker
+          coordinate={{
             latitude: 40.381820,
             longitude: -3.763215,
           }}
