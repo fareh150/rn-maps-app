@@ -1,6 +1,6 @@
 import React from 'react'
 import { StyleSheet, View } from 'react-native'
-import MapView from 'react-native-maps'
+import MapView, { PROVIDER_GOOGLE } from 'react-native-maps'
 
 
 const MapScreen = () => {
@@ -9,6 +9,7 @@ const MapScreen = () => {
       <MapView
         style={styles.map}
         // showsPointsOfInterest={false}
+        provider={PROVIDER_GOOGLE}
         initialRegion={{
           latitude: 40.381820,
           longitude: -3.763215,
