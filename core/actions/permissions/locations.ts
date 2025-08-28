@@ -1,5 +1,6 @@
 import { PermissionStatus } from '@/infrastructure/interfaces/location';
 import * as Location from 'expo-location';
+import { Alert, Linking } from 'react-native';
 
 // pedir permisos de localizacion
 export const requestLocationPermission = async (): Promise<PermissionStatus> =>
@@ -8,7 +9,10 @@ export const requestLocationPermission = async (): Promise<PermissionStatus> =>
 
     if (status !== 'granted')
     {
-        // TODO: pedir manualPermissionRequest
+        if (status === 'denied')
+        {
+            manualPermissionRequest();
+        }
         return PermissionStatus.DENIED;
     }
 
@@ -33,6 +37,22 @@ export const checkLocationPermission = async () =>
 // abrir ajustes de la app para poner permisos manualmente
 export const manualPermissionRequest = async () =>
 {
-    //TODO: lanzar ajustes de app
+    Alert.alert(
+        'Permisos de ubicacion necesarios',
+        'Para continuar debe habilitar los permisos de ubicacion en la configuracion de la app.',
+        [
+            {
+                text: 'Abrir ajustes',
+                onPress: () => {
+                    // envia al usuario a la configuracion de la app
+                    Linking.openSettings();
+                }
+            },
+            {
+                text: 'Cancelar',
+                style: 'destructive'
+            }
+        ]
+    )
 }
 
