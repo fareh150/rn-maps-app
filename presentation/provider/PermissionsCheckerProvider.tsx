@@ -1,6 +1,7 @@
 import { PermissionStatus } from '@/infrastructure/interfaces/location'
 import { router } from 'expo-router'
 import React, { PropsWithChildren, useEffect } from 'react'
+import { AppState } from 'react-native'
 import { usePermissionsStore } from '../store/usePermissions'
 
 const PermissionsCheckerProvider = ({ children }: PropsWithChildren) => {
@@ -23,7 +24,16 @@ const PermissionsCheckerProvider = ({ children }: PropsWithChildren) => {
       checkLocationPermission()
     }, [])
 
-    // TODO
+    useEffect(() => {
+      const subscription = AppState.addEventListener('change', (nextAppState) => {
+        console.log({nextAppState});
+      })
+    
+      return () => {
+        subscription.remove()
+      }
+    }, [])
+    
     
 
     return <>{children}</>
