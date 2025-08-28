@@ -7,13 +7,13 @@ const MapScreen = () => {
   return (
     <View style={styles.container}>
       <MapView
-      style={styles.map}
-      showsPointsOfInterest={false}
-      initialRegion={{
-        latitude: 40.4168,
-        longitude: -3.7038,
-        latitudeDelta: 0.0922,
-        longitudeDelta: 0.0421,
+        style={styles.map}
+        // showsPointsOfInterest={false}
+        initialRegion={{
+          latitude: 40.381820,
+          longitude: -3.763215,
+          latitudeDelta: 0.0922,
+          longitudeDelta: 0.0421,
       }}
       />
     </View>
