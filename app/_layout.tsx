@@ -20,8 +20,21 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+        }}
+          
+      >
+        <Stack.Screen 
+          name='loading/index.tsx' options={{ animation: 'none' }}
+        />
+        <Stack.Screen 
+          name='map/index.tsx' options={{ animation: 'fade' }}
+        />
+        <Stack.Screen 
+          name='permissions/index.tsx' options={{ animation: 'fade' }}
+        />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>
