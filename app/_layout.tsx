@@ -1,4 +1,5 @@
 import { useColorScheme } from '@/presentation/hooks/useColorScheme';
+import PermissionsCheckerProvider from '@/presentation/provider/PermissionsCheckerProvider';
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
@@ -20,6 +21,7 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+      <PermissionsCheckerProvider>
       <Stack
         screenOptions={{
           headerShown: false,
@@ -36,6 +38,7 @@ export default function RootLayout() {
           name='permissions/index' options={{ animation: 'fade' }}
         />
       </Stack>
+      </PermissionsCheckerProvider>
       <StatusBar style="auto" />
     </ThemeProvider>
   );
