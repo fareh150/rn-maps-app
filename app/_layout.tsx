@@ -27,13 +27,13 @@ export default function RootLayout() {
           
       >
         <Stack.Screen 
-          name='loading/index.tsx' options={{ animation: 'none' }}
+          name='loading/index' options={{ animation: 'none' }}
         />
         <Stack.Screen 
-          name='map/index.tsx' options={{ animation: 'fade' }}
+          name='map/index' options={{ animation: 'fade' }}
         />
         <Stack.Screen 
-          name='permissions/index.tsx' options={{ animation: 'fade' }}
+          name='permissions/index' options={{ animation: 'fade' }}
         />
       </Stack>
       <StatusBar style="auto" />
