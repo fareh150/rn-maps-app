@@ -9,10 +9,18 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
+      "config": {
+        "googleMapsApiKey": "AIzaSyCXnBRkSSNutUkifUHmf7--8NMutm2g3dg"
+      },
       "supportsTablet": true,
       "bundleIdentifier": "com.frh1.mapsapp"
     },
     "android": {
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyDYEcR5rIX1HNPVg_feh0wW8GwjrO5Gp0I"
+        }
+      },
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
