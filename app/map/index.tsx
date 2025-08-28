@@ -8,9 +8,6 @@ const MapScreen = () => {
     <View style={styles.container}>
       <MapView
         style={styles.map}
-        // showsPointsOfInterest={false}
-        // al comentar esto , android usa google maps y ios apple maps
-        //provider={PROVIDER_GOOGLE}
         initialRegion={{
           latitude: 40.381820,
           longitude: -3.763215,
@@ -31,6 +28,5 @@ const styles = StyleSheet.create({
   map: {
     width: '100%',
     height: '100%',
-    //backgroundColor: 'lightgray',
   }
 })
