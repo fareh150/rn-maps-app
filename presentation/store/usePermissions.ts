@@ -1,3 +1,4 @@
+import { checkLocationPermission, requestLocationPermission } from '@/core/actions/permissions/locations';
 import { PermissionStatus } from '@/infrastructure/interfaces/location';
 import { create } from 'zustand';
 
@@ -12,11 +13,18 @@ interface PermissionsState
 export const usePermissionsStore = create<PermissionsState>()( (set) => ({
     locationStatus: PermissionStatus.CHECKING,
 
-    requestLocationPermission: async() => {
-        return PermissionStatus.GRANTED;
+    requestLocationPermission: async() =>
+    {
+        const status = await requestLocationPermission()
+
+        set({ locationStatus: status })
+        return status;
     },
 
-    checkLocationPermission: async() => {
-        return PermissionStatus.LIMITED;
+    checkLocationPermission: async() =>
+    {
+        const status = await checkLocationPermission()
+        set({ locationStatus: status })
+        return status;
     }
 }) )
