@@ -8,6 +8,7 @@ const MapScreen = () => {
     <View style={styles.container}>
       <MapView
       style={styles.map}
+      showsPointsOfInterest={false}
       initialRegion={{
         latitude: 40.4168,
         longitude: -3.7038,
