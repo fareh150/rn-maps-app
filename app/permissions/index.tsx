@@ -1,10 +1,19 @@
+import { ThemedText } from '@/presentation/components/shared/ThemedText'
+import { usePermissionsStore } from '@/presentation/store/usePermissions'
 import React from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
 const PermissionsScreen = () => {
+
+  const { locationStatus } = usePermissionsStore()
+
   return (
-    <View>
-      <Text>PermissionsScreen</Text>
+    <View style={{
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+    }}>
+      <ThemedText>Estado actual: {locationStatus}</ThemedText>
     </View>
   )
 }
