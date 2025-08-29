@@ -27,10 +27,7 @@ if (lastKnownLocation === null)
   return (
     <View>
       <CustomMap
-        initialLocation={{
-          latitude: 40.381820,
-          longitude: -3.763215,
-        }}
+        initialLocation={lastKnownLocation}
       />
     </View>
   )
