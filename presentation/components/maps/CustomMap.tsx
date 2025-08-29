@@ -1,5 +1,6 @@
 import { LatLng } from '@/infrastructure/interfaces/lat-lng';
-import React from 'react';
+import { useLocationStore } from '@/presentation/store/useLocationStore';
+import React, { useEffect } from 'react';
 import { StyleSheet, View, ViewProps } from 'react-native';
 import MapView from 'react-native-maps';
 
@@ -10,6 +11,17 @@ interface Props extends ViewProps
 }
 
 const CustomMap = ({ showUserLocation = true, initialLocation, ... rest }: Props) => {
+
+    const { watchLocation, clearWatchLocation } = useLocationStore()
+
+    useEffect(() => {
+        watchLocation();
+      return () => {
+        clearWatchLocation();
+      }
+    }, [])
+    
+
   return (
     <View {...rest}>
       <MapView
