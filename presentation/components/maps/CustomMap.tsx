@@ -3,6 +3,7 @@ import { useLocationStore } from '@/presentation/store/useLocationStore';
 import React, { useEffect, useRef } from 'react';
 import { StyleSheet, View, ViewProps } from 'react-native';
 import MapView from 'react-native-maps';
+import FAB from '../shared/FAB';
 
 interface Props extends ViewProps
 {
@@ -51,6 +52,16 @@ const CustomMap = ({ showUserLocation = true, initialLocation, ... rest }: Props
           latitudeDelta: 0.0922,
           longitudeDelta: 0.0421,
       }}
+      />
+      <FAB
+        iconName='basketball-outline'
+        onPress={() => {
+          // Handle FAB press
+        }}
+        style={{
+            bottom: 20,
+            right: 20,
+        }}
       />
     </View>
   )
