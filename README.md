@@ -1,50 +1,56 @@
-# Welcome to your Expo app 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# Maps App - Expo & React Native
 
-## Get started
+Este proyecto es una app de ejemplo que integra mapas, seguimiento de usuario y gestión de permisos usando Expo y React Native.
 
-1. Install dependencies
+## 📖 Documentación rápida
 
-   ```bash
-   npm install
-   ```
+- [CustomMap Component](./presentation/components/maps/README_CustomMap.md):
+   Aprende a reutilizar el componente de mapa interactivo, con seguimiento y acciones.
 
-2. Start the app
+- [Actions de Localización](./core/actions/location/README_ActionsLocation.md):
+   Funciones para obtener y escuchar la ubicación del usuario.
 
-   ```bash
-   npx expo start
-   ```
+- [Permisos de Ubicación](./core/actions/permissions/README_Permissions.md):
+   Solicitud, verificación y gestión de permisos de localización.
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
+## 🚀 Primeros pasos
+
+1. Instala dependencias:
+    ```bash
+    npm install
+    ```
+2. Inicia la app:
+    ```bash
+    npx expo start
+    ```
+
+Puedes abrir la app en:
 - [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
 - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- [Expo Go](https://expo.dev/go)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## 🧩 Estructura recomendada
 
-When you're ready, run:
+- `app/` Código principal y pantallas
+- `presentation/components/maps/CustomMap.tsx` Componente de mapa reutilizable
+- `core/actions/location/` Funciones para ubicación
+- `core/actions/permissions/` Funciones para permisos
 
-```bash
-npm run reset-project
-```
+---
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 📚 Recursos útiles
 
-## Learn more
+- [Expo documentation](https://docs.expo.dev/)
+- [react-native-maps](https://github.com/react-native-maps/react-native-maps)
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Comunidad
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- [Expo en GitHub](https://github.com/expo/expo)
+- [Discord Expo](https://chat.expo.dev)
