@@ -75,6 +75,14 @@ const CustomMap = ({ showUserLocation = true, initialLocation, ... rest }: Props
       }}
       />
       <FAB
+        iconName={ isFollowingUser ? 'walk-outline' : 'accessibility-outline' }
+        onPress={() => setIsFollowingUser(!isFollowingUser)}
+        style={{
+            bottom: 80,
+            right: 20,
+        }}
+      />
+      <FAB
         iconName='compass-outline'
         onPress={moveToCurrentLocation}
         style={{
