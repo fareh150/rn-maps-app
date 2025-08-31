@@ -1,6 +1,6 @@
 import { LatLng } from '@/infrastructure/interfaces/lat-lng';
 import { useLocationStore } from '@/presentation/store/useLocationStore';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, ViewProps } from 'react-native';
 import MapView from 'react-native-maps';
 import FAB from '../shared/FAB';
@@ -14,6 +14,7 @@ interface Props extends ViewProps
 const CustomMap = ({ showUserLocation = true, initialLocation, ... rest }: Props) => {
 
     const mapRef = useRef<MapView>(null)
+    const [isFollowingUser, setIsFollowingUser] = useState(true)
 
     const { watchLocation, clearWatchLocation, lastKnownLocation } = useLocationStore()
 
@@ -25,9 +26,11 @@ const CustomMap = ({ showUserLocation = true, initialLocation, ... rest }: Props
     }, [])
 
     useEffect(() => {
-        if (!lastKnownLocation) return;
-        moveCameraToLocation(lastKnownLocation)
-    }, [lastKnownLocation])
+        if (lastKnownLocation && isFollowingUser)
+        {
+            moveCameraToLocation(lastKnownLocation)
+        }
+    }, [lastKnownLocation, isFollowingUser])
     
 
     const moveCameraToLocation = (latLng: LatLng) =>
@@ -44,6 +47,7 @@ const CustomMap = ({ showUserLocation = true, initialLocation, ... rest }: Props
     <View {...rest}>
       <MapView
         ref={mapRef}
+        onTouchStart={() => setIsFollowingUser(false)}
         showsUserLocation={showUserLocation}
         style={styles.map}
         initialRegion={{
