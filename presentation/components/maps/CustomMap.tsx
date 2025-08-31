@@ -2,7 +2,7 @@ import { LatLng } from '@/infrastructure/interfaces/lat-lng';
 import { useLocationStore } from '@/presentation/store/useLocationStore';
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, ViewProps } from 'react-native';
-import MapView from 'react-native-maps';
+import MapView, { Polyline } from 'react-native-maps';
 import FAB from '../shared/FAB';
 
 interface Props extends ViewProps
@@ -15,8 +15,9 @@ const CustomMap = ({ showUserLocation = true, initialLocation, ... rest }: Props
 
     const mapRef = useRef<MapView>(null)
     const [isFollowingUser, setIsFollowingUser] = useState(true)
+    const [isPolylineVisible, setIsPolylineVisible] = useState(false)
 
-    const { watchLocation, clearWatchLocation, getLocation, lastKnownLocation } = useLocationStore()
+    const { watchLocation, clearWatchLocation, getLocation, lastKnownLocation, userLocationList } = useLocationStore()
 
     useEffect(() => {
         watchLocation();
@@ -73,7 +74,23 @@ const CustomMap = ({ showUserLocation = true, initialLocation, ... rest }: Props
           latitudeDelta: 0.0922,
           longitudeDelta: 0.0421,
       }}
+      >
+
+       <Polyline
+         coordinates={isPolylineVisible ? userLocationList : []}
+         strokeColor={'blue'}
+         strokeWidth={6}
+       />
+      </MapView>
+      <FAB
+        iconName={ isPolylineVisible ? 'eye-outline' : 'eye-off-outline' }
+        onPress={() => setIsPolylineVisible(!isPolylineVisible)}
+        style={{
+            bottom: 140,
+            right: 20,
+        }}
       />
+      
       <FAB
         iconName={ isFollowingUser ? 'walk-outline' : 'accessibility-outline' }
         onPress={() => setIsFollowingUser(!isFollowingUser)}
