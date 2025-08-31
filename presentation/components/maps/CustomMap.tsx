@@ -16,7 +16,7 @@ const CustomMap = ({ showUserLocation = true, initialLocation, ... rest }: Props
     const mapRef = useRef<MapView>(null)
     const [isFollowingUser, setIsFollowingUser] = useState(true)
 
-    const { watchLocation, clearWatchLocation, lastKnownLocation } = useLocationStore()
+    const { watchLocation, clearWatchLocation, getLocation, lastKnownLocation } = useLocationStore()
 
     useEffect(() => {
         watchLocation();
@@ -41,7 +41,24 @@ const CustomMap = ({ showUserLocation = true, initialLocation, ... rest }: Props
             center: latLng,
         })
     }
-    
+
+    const moveToCurrentLocation = async () =>
+    {
+      // movemos la camara para inciiciar la interaccion 
+        if (!lastKnownLocation)
+        {
+          moveCameraToLocation(initialLocation);
+        } else
+        {
+          moveCameraToLocation(lastKnownLocation);
+        }
+
+        // preguntamos al gps donde esta el usuario
+        const location = await getLocation();
+        if (!location) return;
+
+        moveCameraToLocation(location);
+    }
 
   return (
     <View {...rest}>
@@ -58,10 +75,8 @@ const CustomMap = ({ showUserLocation = true, initialLocation, ... rest }: Props
       }}
       />
       <FAB
-        iconName='basketball-outline'
-        onPress={() => {
-          // Handle FAB press
-        }}
+        iconName='compass-outline'
+        onPress={moveToCurrentLocation}
         style={{
             bottom: 20,
             right: 20,
